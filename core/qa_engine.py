@@ -17,9 +17,7 @@ from openai import OpenAI
 from core.vector_store import VectorStore
 
 
-# ---------------------------------------------------------------------------
 # Configuration
-# ---------------------------------------------------------------------------
 
 _CHAT_MODEL = "gpt-4o-mini"
 
@@ -37,9 +35,7 @@ Rules:
 """
 
 
-# ---------------------------------------------------------------------------
 # QAEngine
-# ---------------------------------------------------------------------------
 
 
 class QAEngine:
@@ -102,9 +98,7 @@ class QAEngine:
         return _token_generator(stream), source_chunks
 
 
-# ---------------------------------------------------------------------------
 # Module-level helpers (pure functions, no dependencies on class state)
-# ---------------------------------------------------------------------------
 
 
 def _build_context(chunks: list[dict[str, Any]]) -> str:

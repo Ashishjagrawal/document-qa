@@ -22,18 +22,14 @@ from core.qa_engine import QAEngine
 from core.vector_store import VectorStore
 
 
-# ---------------------------------------------------------------------------
 # Bootstrap
-# ---------------------------------------------------------------------------
 
 # Load OPENAI_API_KEY from a .env file if present (ignored in production
 # environments where the variable is set directly).
 load_dotenv()
 
 
-# ---------------------------------------------------------------------------
 # Page configuration  (must be the first Streamlit call)
-# ---------------------------------------------------------------------------
 
 st.set_page_config(
     page_title="Document Q&A",
@@ -42,9 +38,7 @@ st.set_page_config(
 )
 
 
-# ---------------------------------------------------------------------------
 # Session-state initialisation
-# ---------------------------------------------------------------------------
 # Using explicit initialisation guards ensures these keys exist before any
 # widget reads them, regardless of Streamlit's re-run order.
 
@@ -62,9 +56,7 @@ if "openai_client" not in st.session_state:
     st.session_state.openai_client: OpenAI | None = None
 
 
-# ---------------------------------------------------------------------------
 # Helpers
-# ---------------------------------------------------------------------------
 
 
 def _get_openai_client() -> OpenAI:
@@ -88,9 +80,7 @@ def _get_openai_client() -> OpenAI:
     return client
 
 
-# ---------------------------------------------------------------------------
 # Sidebar — document upload & processing
-# ---------------------------------------------------------------------------
 
 with st.sidebar:
     st.header("Documents")
@@ -155,9 +145,7 @@ with st.sidebar:
             st.markdown(f"- `{name}`")
 
 
-# ---------------------------------------------------------------------------
 # Main area — header
-# ---------------------------------------------------------------------------
 
 st.title("📄 Document Q&A")
 st.caption(
@@ -171,9 +159,7 @@ if not st.session_state.vector_store:
     st.stop()
 
 
-# ---------------------------------------------------------------------------
 # Main area — chat interface
-# ---------------------------------------------------------------------------
 
 # Render the full conversation history so far.
 for message in st.session_state.chat_history:

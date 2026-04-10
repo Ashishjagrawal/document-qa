@@ -15,17 +15,13 @@ from typing import IO
 import pypdf
 
 
-# ---------------------------------------------------------------------------
 # Configuration
-# ---------------------------------------------------------------------------
 
 _CHUNK_SIZE = 500    # characters per chunk
 _CHUNK_OVERLAP = 100  # characters shared between adjacent chunks
 
 
-# ---------------------------------------------------------------------------
 # Data model
-# ---------------------------------------------------------------------------
 
 
 @dataclass(frozen=True)
@@ -38,9 +34,7 @@ class Chunk:
     chunk_index: int  # sequential index within the source document
 
 
-# ---------------------------------------------------------------------------
 # Public API
-# ---------------------------------------------------------------------------
 
 
 def process_pdfs(uploaded_files: list[IO[bytes]]) -> list[Chunk]:
@@ -83,9 +77,7 @@ def process_pdfs(uploaded_files: list[IO[bytes]]) -> list[Chunk]:
     return all_chunks
 
 
-# ---------------------------------------------------------------------------
 # Private helpers
-# ---------------------------------------------------------------------------
 
 
 def _split_text(text: str) -> list[str]:

@@ -18,9 +18,7 @@ from openai import OpenAI
 from core.document_processor import Chunk
 
 
-# ---------------------------------------------------------------------------
 # Configuration
-# ---------------------------------------------------------------------------
 
 _EMBEDDING_MODEL = "text-embedding-3-small"
 _COLLECTION_NAME = "documents"
@@ -28,9 +26,7 @@ _TOP_K = 5           # number of chunks returned per similarity query
 _EMBED_BATCH = 100   # max texts per OpenAI Embeddings API call
 
 
-# ---------------------------------------------------------------------------
 # VectorStore
-# ---------------------------------------------------------------------------
 
 
 class VectorStore:
@@ -57,9 +53,7 @@ class VectorStore:
             metadata={"hnsw:space": "cosine"},
         )
 
-    # ------------------------------------------------------------------
     # Ingestion
-    # ------------------------------------------------------------------
 
     def add_chunks(self, chunks: list[Chunk]) -> None:
         """
@@ -86,9 +80,7 @@ class VectorStore:
                 ],
             )
 
-    # ------------------------------------------------------------------
     # Retrieval
-    # ------------------------------------------------------------------
 
     def query(self, question: str) -> list[dict[str, Any]]:
         """
@@ -122,9 +114,7 @@ class VectorStore:
             )
         ]
 
-    # ------------------------------------------------------------------
     # Private helpers
-    # ------------------------------------------------------------------
 
     def _embed(self, texts: list[str]) -> list[list[float]]:
         """
