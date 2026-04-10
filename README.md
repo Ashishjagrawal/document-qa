@@ -6,7 +6,7 @@ A RAG-based document question-answering system. Upload 1–3 PDFs and ask natura
 
 ```bash
 # 1. Clone the repo
-git clone [<repo-url>](https://github.com/Ashishjagrawal/document-qa.git) && cd document-qa
+git clone git@github.com:Ashishjagrawal/document-qa.git && cd document-qa
 
 # 2. Install dependencies
 pip install -r requirements.txt
