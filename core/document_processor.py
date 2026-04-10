@@ -16,14 +16,11 @@ import pypdf
 
 
 # Configuration
-
 _CHUNK_SIZE = 500    # characters per chunk
 _CHUNK_OVERLAP = 100  # characters shared between adjacent chunks
 
 
 # Data model
-
-
 @dataclass(frozen=True)
 class Chunk:
     """A single piece of document text with full provenance metadata."""
@@ -35,8 +32,6 @@ class Chunk:
 
 
 # Public API
-
-
 def process_pdfs(uploaded_files: list[IO[bytes]]) -> list[Chunk]:
     """
     Parse one or more PDF file-like objects and return a flat list of
@@ -78,8 +73,6 @@ def process_pdfs(uploaded_files: list[IO[bytes]]) -> list[Chunk]:
 
 
 # Private helpers
-
-
 def _split_text(text: str) -> list[str]:
     """
     Split *text* into overlapping chunks of _CHUNK_SIZE characters,

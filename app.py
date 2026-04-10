@@ -22,15 +22,12 @@ from core.qa_engine import QAEngine
 from core.vector_store import VectorStore
 
 
-# Bootstrap
-
 # Load OPENAI_API_KEY from a .env file if present (ignored in production
 # environments where the variable is set directly).
 load_dotenv()
 
 
 # Page configuration  (must be the first Streamlit call)
-
 st.set_page_config(
     page_title="Document Q&A",
     page_icon="📄",
@@ -57,8 +54,6 @@ if "openai_client" not in st.session_state:
 
 
 # Helpers
-
-
 def _get_openai_client() -> OpenAI:
     """
     Return a cached OpenAI client from session state, creating it on first
@@ -81,7 +76,6 @@ def _get_openai_client() -> OpenAI:
 
 
 # Sidebar — document upload & processing
-
 with st.sidebar:
     st.header("Documents")
 
@@ -146,7 +140,6 @@ with st.sidebar:
 
 
 # Main area — header
-
 st.title("📄 Document Q&A")
 st.caption(
     "Upload up to 3 PDFs using the sidebar, then ask questions about their content. "
@@ -160,7 +153,6 @@ if not st.session_state.vector_store:
 
 
 # Main area — chat interface
-
 # Render the full conversation history so far.
 for message in st.session_state.chat_history:
     with st.chat_message(message["role"]):

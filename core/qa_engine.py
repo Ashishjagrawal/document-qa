@@ -18,7 +18,6 @@ from core.vector_store import VectorStore
 
 
 # Configuration
-
 _CHAT_MODEL = "gpt-4o-mini"
 
 _SYSTEM_PROMPT = """\
@@ -36,8 +35,6 @@ Rules:
 
 
 # QAEngine
-
-
 class QAEngine:
     """
     Retrieval-Augmented Generation engine that streams cited answers.
@@ -99,8 +96,6 @@ class QAEngine:
 
 
 # Module-level helpers (pure functions, no dependencies on class state)
-
-
 def _build_context(chunks: list[dict[str, Any]]) -> str:
     """
     Format retrieved chunks into a numbered, labelled context block to
